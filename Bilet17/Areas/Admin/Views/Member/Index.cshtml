@@ -1,0 +1,62 @@
+﻿
+@model List<Member>
+
+<!-- Begin Page Content -->
+<div class="container-fluid">
+
+    <!-- Page Heading -->
+    <h1 class="h3 mb-2 text-gray-800">Member Tables</h1>
+    <br />
+    <br/>
+    <a asp-action="Create" class="btn btn-success">+Add Member</a>
+
+    <br />
+    <br />
+    <!-- DataTales Example -->
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" id="dataTable" width="100%" cellspacing="0">
+                    <thead>
+                        <tr>
+                            <th>Id</th>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Image</th>
+                            <th>Position</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>                   
+                    <tbody>
+
+                        @foreach (Member member in Model)
+                        {
+                                <tr>
+
+                                <td>@member.Id</td>
+                                <td>@member.FullName</td>
+                                <td>@member.Description</td>
+                                <td>
+                                    <img src="~/images/@member.Image" alt="" width="80" height="80" style="object-fit:cover" />
+                                </td>
+                                <td>@member.Position.Name</td>
+                                    <td>
+                                    <a asp-action="Update" asp-route-id="@member.Id" class="btn btn-warning ">Update</a>
+                                    <a asp-action="Delete" asp-route-id="@member.Id" class="btn btn-danger ">Delete</a>
+                                    <a asp-action="Detail" asp-route-id="@member.Id" class="btn btn-info ">Detail</a>
+                                    </td>
+                                </tr>
+                        }
+
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+</div>
+<!-- /.container-fluid -->
+            </div>
+<!-- End of Main Content -->

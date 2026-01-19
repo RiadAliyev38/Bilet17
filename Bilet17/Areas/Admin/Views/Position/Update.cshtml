@@ -1,0 +1,15 @@
+﻿@model UpdatePositionVM
+
+
+<form method="post">
+    <legend>Update Position</legend>
+    <br />
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label">Name</label>
+        <input asp-for="Name" class="form-control" aria-describedby="Name" placeholder="Name">
+        <span asp-validation-for="Name"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary" asp-action="Update">Submit</button>
+    <button asp-action="Index" class="btn btn-google">Cancel</button>
+</form>

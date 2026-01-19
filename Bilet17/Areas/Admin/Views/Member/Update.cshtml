@@ -1,0 +1,33 @@
+﻿
+@model UpdateMemberVM
+
+
+<form method="post" enctype="multipart/form-data">
+    <legend>Update Member</legend>
+    <br />
+    <div class="mb-3">
+        <label asp-for="FullName" class="form-label">FullName</label>
+        <input asp-for="FullName" class="form-control" aria-describedby="FullName" placeholder="FullName">
+        <span asp-validation-for="FullName"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label">Description</label>
+        <input asp-for="Description" class="form-control" aria-describedby="Description" placeholder="Description">
+        <span asp-validation-for="Description"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Image">Image</label>
+        <input asp-for="Image"  accept="image/*" class=" form-control">
+        <span asp-validation-for="Image"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="PositionId" class="form-label">PositionId</label>
+        <select class="form-control" asp-for="PositionId" asp-items="@(new SelectList(Model.Positions , "Id","Name"))"></select>
+            <option value="value">text</option>
+
+        <span asp-validation-for="PositionId"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary" asp-action="Update" >Submit</button>
+    <button asp-action="Index" class="btn btn-google">Cancel</button>
+</form>
